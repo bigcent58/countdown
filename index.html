@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Countdown</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <p>Merry Christmas to all of you reading this, have a great holiday break.</p>
+    <img src="https://img.freepik.com/premium-vector/2025-christmas-greeting-card-featuring-red-background-merry-christmas-happy-new-years_1251502-869.jpg" alt="xmass25">
+    <p id="countdown"></p>
+
+    <script>
+        const chrdate = new Date("Dec 25, 2025 00:00:00").getTime();
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = chrdate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("countdown").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "Merry Christmas!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
